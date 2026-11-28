@@ -1,0 +1,15 @@
+{
+	"name": "hxgamejolt-api",
+	"url": "https://github.com/MAJigsaw77/hxgamejolt-api",
+	"license": "MIT",
+	"tags": [
+		"haxe",
+		"gamejolt"
+	],
+	"description": "Haxe bindings for GameJolt API.",
+	"version": "1.4.0",
+	"releasenote": "Implemented Batch requests and rewritten some of the API to allow batching to work properly.",
+	"contributors": [
+		"MAJigsaw77"
+	]
+}
