@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xml>
+	<pragma once="true" />
+
+	<files id="haxe">
+		<compilerflag value="-I${haxelib:extension-agesignals}/project/agesignals-ios/include" />
+	</files>
+
+	<files id="__main__">
+		<compilerflag value="-I${haxelib:extension-agesignals}/project/agesignals-ios/include" />
+	</files>
+
+	<files id="agesignals">
+		<compilerflag value="-I${haxelib:extension-agesignals}/project/agesignals-ios/include" />
+
+		<file name="${haxelib:extension-agesignals}/project/agesignals-ios/src/agesignals.mm" />		
+	</files>
+
+	<target id="haxe">
+		<files id="agesignals" />
+	</target>
+</xml>

@@ -1,0 +1,68 @@
+# old build file for Travis CI
+dist: bionic
+
+language: haxe
+
+os:
+  - linux
+  - osx
+
+git:
+  depth: 2
+
+cache:
+  directories:
+    - $HOME/haxe/lib
+    - $HOME/.cache/luarocks
+
+haxe:
+  - "4.0.5"
+  - "4.1.5"
+  - development
+
+env:
+  - HAXE_TARGET=cpp
+  - HAXE_TARGET=cs
+  - HAXE_TARGET="interp -D eval-stack"
+  - HAXE_TARGET=flash
+  - HAXE_TARGET=hl
+  - HAXE_TARGET=java
+  - HAXE_TARGET="java -D jvm"
+  - HAXE_TARGET=js
+  - HAXE_TARGET=lua
+  - HAXE_TARGET=neko
+  - HAXE_TARGET=node
+  - HAXE_TARGET=php7
+  - HAXE_TARGET=python
+
+matrix:
+  fast_finish: true
+  allow_failures:
+    - haxe: development
+    - env: HAXE_TARGET=cs    # C# fails because of https://github.com/HaxeFoundation/haxe/issues/7428
+    - env: HAXE_TARGET=flash # https://github.com/travis-ci/travis-ci/issues/8481
+    - env: HAXE_TARGET="interp -D eval-stack"
+    - os: osx
+  exclude:
+    - haxe: development
+      os: osx
+
+install:
+  #- haxelib git tink_io https://github.com/haxetink/tink_io pure
+  #- haxelib git tink_cli https://github.com/haxetink/tink_cli pure
+  #- haxelib git travix https://github.com/back2dos/travix && pushd . && cd $(haxelib config)travix/git && haxe build-neko.hxml && popd
+  #- haxelib run travix install
+  - haxelib dev haxe-concurrent .
+  - haxelib install haxe-doctest
+  - haxelib install travix
+  # install node 12 LTS as workaround for https://github.com/back2dos/travix/issues/120
+  - |- 
+    if [ "$HAXE_TARGET" == "js" ] && [ "$TRAVIS_OS_NAME" == "linux" ]; then
+      curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/master/install.sh | bash && \
+      source $HOME/.nvm/nvm.sh && \
+      nvm install --lts && \
+      nvm use --lts
+    fi
+
+script:
+  - haxelib run travix $HAXE_TARGET

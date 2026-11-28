@@ -1,0 +1,29 @@
+{
+	"name": "extension-admob",
+	"url": "https://github.com/HaxeExtension/extension-admob",
+	"license": "MIT",
+	"contributors": [
+		"pozirk",
+		"MAJigsaw77",
+		"fbricker"
+	],
+	"tags": [
+		"ads",
+		"google",
+		"admob",
+		"lime",
+		"java",
+		"haxe",
+		"jni",
+		"objcpp",
+		"android",
+		"ios"
+	],
+	"description": "A Haxe/Lime extension for integrating Google AdMob on iOS and Android.",
+	"version": "3.0.0",
+	"releasenote": "Updated to support Lime and lots of other cool features.",
+	"dependencies": {
+		"hxcpp": "",
+		"lime": ""
+	}
+}

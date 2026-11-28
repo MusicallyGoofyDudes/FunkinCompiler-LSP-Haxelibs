@@ -1,0 +1,8 @@
+*.hl
+docs/Gemfile.lock
+samples/*/.haxelib/
+samples/*/[Ee]xport/
+samples/*/bin/
+samples/*/dump/
+samples/openfl_hscript/pages/
+.DS_STORE

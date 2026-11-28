@@ -1,0 +1,10 @@
+extraParams.hxml
+-cp src
+-cp test
+-main hx.concurrent.TestRunner
+-lib haxe-doctest
+-dce full
+-debug
+-D dump=pretty
+-swf-version 11.5
+-D net-ver=45

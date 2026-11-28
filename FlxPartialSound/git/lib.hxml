@@ -1,0 +1,3 @@
+-lib lime
+-lib openfl
+--cpp bin/cpp

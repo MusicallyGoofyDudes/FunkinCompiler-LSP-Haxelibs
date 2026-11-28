@@ -1,0 +1,26 @@
+{
+    "name": "extension-agesignals",
+    "url": "https://github.com/FunkinCrew/extension-agesignals",
+    "license": "MIT",
+    "tags": [
+        "declaredagerange",
+        "agesignals",
+		"lime",
+		"java",
+		"haxe",
+		"jni",
+		"objcpp",
+		"android",
+		"ios"
+    ],
+    "description": "A Haxe/Lime extension for integrating Age Signals on iOS and Android.",
+    "version": "1.0.0",
+    "releasenote": "Initial release.",
+    "contributors": [
+        "MAJigsaw77"
+    ],
+	"dependencies": {
+		"hxcpp": "",
+		"lime": ""
+	}
+}

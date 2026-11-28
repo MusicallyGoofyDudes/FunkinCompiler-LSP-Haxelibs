@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension>
+
+	<log error="OpenFL ${openfl} is not compatible with Haxe ${haxe} (version 4.2.5 or higher is required)" if="${haxe &lt; 4.2.5}" />
+
+	<window stencil-buffer="true" depth-buffer="true" color-depth="32" />
+
+	<section unless="lime">
+
+		<section if="lime-version">
+
+			<haxelib name="lime" version="${lime-version}" unless="create" />
+			<haxelib name="lime" version="${lime-version}" if="display || rebuild" />
+
+		</section>
+
+		<section unless="lime-version">
+
+			<haxelib name="lime" unless="create" />
+			<haxelib name="lime" if="display || rebuild" />
+
+		</section>
+
+	</section>
+
+	<define name="openfl-funkin" />
+
+	<section unless="lime-funkin || setup || create || disable-version-check || display">
+
+		<log error="Lime has to be FunkinCrew's Fork to be compiling with OpenFL FunkinCrew's Fork, (got Lime ${lime})"/>
+
+	</section>
+
+	<template path="assets/templates" />
+
+	<define name="openfl-disable-handle-error" if="debug" />
+
+	<section if="native">
+
+		<set name="openfl-native" />
+		<haxedef name="openfl-native" />
+		<haxeflag name="--remap" value="flash:openfl" />
+
+	</section>
+
+	<section if="html5">
+
+		<set name="openfl-html5" />
+		<haxedef name="openfl-html5" />
+		<haxeflag name="--remap" value="flash:openfl" />
+
+	</section>
+
+	<set name="openfl-has-default-fonts" if="windows || mac || linux || ios || android || html5" />
+
+	<assets path="assets/fonts" unless="openfl-has-default-fonts || openfl-no-default-fonts" />
+
+	<library handler="swf" type="swf" />
+	<library handler="swf" type="swflite" />
+	<library handler="swf" type="swf_lite" />
+	<library handler="swf" type="swc" />
+
+	<section if="setup">
+
+		<haxelib name="lime" version="${lime-version}" if="lime-version" />
+		<haxelib name="lime" unless="lime-version" />
+		<haxelib name="openfl-samples" />
+
+	</section>
+
+	<include haxelib="openfl-samples" if="create" />
+
+</extension>

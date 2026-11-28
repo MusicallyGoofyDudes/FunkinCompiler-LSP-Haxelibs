@@ -1,0 +1,7 @@
+*.hl
+*.sln
+test/unit/bin
+test/consensus/bin
+
+# test dependencies
+.haxelib
